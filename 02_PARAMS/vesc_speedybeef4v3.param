@@ -1,0 +1,16 @@
+# Thin overlay ONLY (RC + VESC). Prefer full merge:
+#   OUTPUT_VESC/boat_speedybeef4v3.param
+#
+# UART2 = ELRS/CRSF RC  |  UART6 = VESC telemetry only
+# RC_OPTIONS: OR existing with 8192 (ELRS 420k) and 256 (CRSF custom telem).
+# Do NOT set RC_OPTIONS=8192 alone — that clears other bits.
+#
+SERIAL2_PROTOCOL,23
+SERIAL2_OPTIONS,0
+SERIAL5_PROTOCOL,-1
+SERIAL6_PROTOCOL,60
+SERIAL6_BAUD,115
+SERIAL6_OPTIONS,0
+VESC_RATE,10
+VESC_POLES,0
+VESC_DEBUG,0

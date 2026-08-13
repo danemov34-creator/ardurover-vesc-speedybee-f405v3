@@ -1,0 +1,32 @@
+﻿ArduPilot version:
+ArduRover 4.6.3
+
+Git commit: 3fc7011a7d3dc047cbb17d8bd98ee94577d144c6
+Tag: Rover-4.6.3
+Board: speedybeef4v3 (stock BMI270 + SPL06)
+
+Custom feature:
+VESC UART Telemetry + CRSF TX12 bridge (frame 0x80 / subtype 0xF3)
+  publish_crsf + AP_CRSF_Telem::calc_vesc
+  VESC high CRSF priority; FrSky passthrough starved while VESC snap valid
+  VESC stays enabled during CRSF param/device windows
+
+UART:
+USART6 / SERIAL6 = VESC telem (protocol 60, baud code 115 = 115200)
+USART2 / SERIAL2 = ELRS/CRSF RC (protocol 23)
+
+CRSF:
+Requires RC_OPTIONS bit8 (+256) CRSF_CUSTOM_TELEMETRY
+Merged boat target: RC_OPTIONS=8480 (8192|256|32)
+VESC air rate target ~6-10 Hz (ELRS/RF dependent)
+
+Motor control: PWM ONLY
+
+TX12 scripts:
+03_SCRIPTS_TX12/*/vesc.lua — hold-last (timeout 5s), BAT%/PH/MAX/RPM
+Variants: 3S/4S/6S LiPo, 12S/24S LiFePO4, 20S LiIon
+
+Build date: 2026-08-13 03:30 +0300
+Firmware HEX SHA256: DAB8F39B6924449396BD2B2D7DD0B72F4947B89A6A37186A98047259E8F4384C
+Firmware APJ SHA256: 14018D95D1D25A85454D6C37D10A8C60EBAC9F327515D47E7CFB415A089D0244
+Firmware BIN SHA256: 9B47BB0A9622834A9C4BA0DFF6687C33EF7B0216E38C8B2CECDF3E5322234FF7
